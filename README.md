@@ -1,6 +1,6 @@
 # Hi, I'm jb 👋
 
-**Security architect. Builder of programs, breaker of lab servers.** Ypsilanti, Michigan.
+**Security architect and incident responder. Builder of programs, breaker of lab servers.** Ypsilanti, Michigan.
 
 **Full site:** [jasonbrown.us](https://jasonbrown.us)
 
@@ -30,7 +30,8 @@ $ whoami --json | jq .certs
 
 ## What I do
 
-- **Architecture:** Microsoft 365, Entra and hybrid AD, PKI and hardware-backed keys.
+- **Architecture:** Microsoft 365, Entra and hybrid AD.
+- **Keys and PKI:** hardware-backed key management across AWS CloudHSM, YubiHSM and Nitrokey HSM, with YubiKey and FIDO2 for the people side.
 - **Incident response:** especially AiTM and business email compromise.
 - **Programs and governance:** policy, risk assessments, board reporting.
 - **OT and ICS:** segmentation and visibility for manufacturing environments.
@@ -52,7 +53,7 @@ Highlights: took a manufacturer's cybersecurity maturity from 0.49 to 2.49 on a 
 
 ## Tools I reach for
 
-Microsoft 365 · Entra ID · CrowdStrike · Rapid7 · Armis · YubiKey / FIDO2 · Python · GitHub CI · Linux · SELinux
+Microsoft 365 · Entra ID · CrowdStrike · Rapid7 · Armis · YubiKey / FIDO2 · YubiHSM · Nitrokey HSM · AWS CloudHSM · PKI · Python · GitHub CI · Linux · SELinux
 
 **Compliance range:** NIST CSF 2.0 · NIST RMF · NIST 800-53 · PCI DSS · FISMA · FedRAMP · CJIS · IRS Pub 1075 · CMMC / ITAR · SOX · GDPR · CCPA
 
@@ -70,7 +71,7 @@ Small tools, mostly Python.
 
 - Website: [jasonbrown.us](https://jasonbrown.us)
 - LinkedIn: [jasonbrown17](https://www.linkedin.com/in/jasonbrown17/)
-- A regular speaker on practical security leadership. Featured in Crain's Detroit Business and MiBiz.
+- A regular speaker on practical security leadership.
 
 ## Writing
 
@@ -92,4 +93,4 @@ More talks, interviews and podcasts are on [jasonbrown.us](https://jasonbrown.us
 ## Books
 
 - [**Unveiling the NIST Cybersecurity Framework 2.0**](https://www.amazon.com/dp/183546307X)
-- [**Executive's Cybersecurity Program Handbook**](https://www.amazon.com/dp/B0BQN5WR71)
+- [**Executive's Cybersecurity Program Handbook**](https://www.amazon.com/dp/B0BQN5WR71): A Comprehensive Guide to Building and Operationalizing a Complete Cybersecurity Program
