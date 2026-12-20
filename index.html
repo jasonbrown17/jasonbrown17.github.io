@@ -10,7 +10,12 @@
 <meta property="og:description" content="Jason Brown (jb), security architect in Ypsilanti, Michigan: career history, writing, talks and media, books, and ways to find me.">
 <meta property="og:url" content="https://jasonbrown.us/">
 <meta property="og:site_name" content="Jason Brown">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://jasonbrown.us/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration of Jason Brown at a desk with two monitors, next to his name and title.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jasonbrown.us/og.jpg">
 <meta name="twitter:title" content="Jason Brown (jb) | Security architect, author and speaker">
 <meta name="twitter:description" content="Jason Brown (jb), security architect in Ypsilanti, Michigan: career history, writing, talks and media, books, and ways to find me.">
 <script type="application/ld+json">
@@ -22,6 +27,7 @@
       "@id": "https://jasonbrown.us/#jb",
       "name": "Jason Brown",
       "alternateName": "jb",
+      "image": "https://jasonbrown.us/og.jpg",
       "url": "https://jasonbrown.us/",
       "jobTitle": "Senior IT Information Security Architect",
       "worksFor": {
@@ -43,7 +49,9 @@
         "NIST Cybersecurity Framework",
         "Enterprise risk management",
         "Incident response",
-        "OT and ICS security"
+        "OT and ICS security",
+        "Public key infrastructure",
+        "Hardware security modules"
       ],
       "sameAs": [
         "https://www.linkedin.com/in/jasonbrown17/",
@@ -62,6 +70,7 @@
     {
       "@type": "Book",
       "name": "Executive's Cybersecurity Program Handbook",
+      "alternativeHeadline": "A Comprehensive Guide to Building and Operationalizing a Complete Cybersecurity Program",
       "author": {
         "@id": "https://jasonbrown.us/#jb"
       },
@@ -206,6 +215,10 @@
   }
   .chip.t { background: var(--teal-soft); }
 
+  .quote { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem 1.6rem; }
+  .quote blockquote { margin: 0; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.4; text-wrap: pretty; max-width: 60ch; }
+  .quote figcaption { margin-top: 0.9rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--teal); }
+
   .lab { background: var(--surface-2); border-radius: 22px; padding: 1.5rem; display: grid; gap: 1rem; }
   .lab ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
   .lab li::marker { color: var(--accent); }
@@ -214,7 +227,9 @@
   .card h3 a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .card h3 a:hover { color: var(--accent); }
 
-  footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  footer { color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  footer a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  footer a:hover { color: var(--accent); }
 
   @media (max-width: 520px) {
     .hello { grid-template-columns: 1fr; }
@@ -231,7 +246,7 @@
     <div class="mark" aria-hidden="true">jb</div>
     <div>
       <h1>Hi, I'm <span>jb</span>.</h1>
-      <p class="tagline">Security architect. Builder of programs, breaker of lab servers. Ypsilanti, Michigan.</p>
+      <p class="tagline">Security architect and incident responder. Builder of programs, breaker of lab servers. Ypsilanti, Michigan.</p>
     </div>
   </header>
 
@@ -270,7 +285,11 @@
     <div class="grid">
       <div class="card">
         <h3>Architecture</h3>
-        <p>Microsoft 365, Entra and hybrid AD, plus PKI and hardware-backed keys. Designs I can test in my own lab before I recommend them.</p>
+        <p>Microsoft 365, Entra and hybrid AD. Designs I can test in my own lab before I recommend them.</p>
+      </div>
+      <div class="card">
+        <h3>Keys and PKI</h3>
+        <p>Hardware-backed key management across AWS CloudHSM, YubiHSM and Nitrokey HSM, with YubiKey and FIDO2 for the people side.</p>
       </div>
       <div class="card">
         <h3>Incident response</h3>
@@ -303,11 +322,20 @@
   </section>
 
   <section>
+    <div class="label">In their words</div>
+    <h2>What a former CIO says</h2>
+    <figure class="quote">
+      <blockquote>“Jason is an ultra talented Cyber security leader with great vision and an incredibly strong network. He is extremely diligent and dedicated to keeping companies secure and sharing his knowledge.”</blockquote>
+      <figcaption>Andy Anderson, CIO of The Shyft Group when he managed me · LinkedIn recommendation, October 2026</figcaption>
+    </figure>
+  </section>
+
+  <section>
     <div class="label">Tools I reach for</div>
     <h2>Stack and fluency</h2>
     <div class="chips">
       <span class="chip">Microsoft 365</span><span class="chip">Entra ID</span><span class="chip">CrowdStrike</span>
-      <span class="chip">Rapid7</span><span class="chip">Armis</span><span class="chip">YubiKey / FIDO2</span>
+      <span class="chip">Rapid7</span><span class="chip">Armis</span><span class="chip">YubiKey / FIDO2</span><span class="chip">YubiHSM</span><span class="chip">Nitrokey HSM</span><span class="chip">AWS CloudHSM</span><span class="chip">PKI</span>
       <span class="chip t">Python</span><span class="chip t">GitHub CI</span><span class="chip t">Linux</span>
       <span class="chip t">SELinux</span><span class="chip t">Open source everything</span>
     </div>
@@ -362,7 +390,7 @@
     <div class="grid">
       <div class="card"><h3>Family</h3><p>Married, with a 9-year-old who keeps me honest.</p></div>
       <div class="card"><h3>Travel</h3><p>Always planning the next trip.</p></div>
-      <div class="card"><h3>Writing and speaking</h3><p>Two published cybersecurity books and a stage habit I never grew out of. Featured in Crain's Detroit Business and MiBiz.</p></div>
+      <div class="card"><h3>Writing and speaking</h3><p>Two published cybersecurity books and a stage habit I never grew out of.</p></div>
       <div class="card"><h3>Markets</h3><p>Stocks, Bitcoin, and a curiosity about DeFi.</p></div>
     </div>
   </section>
@@ -461,10 +489,21 @@
       </div>
       <div class="card">
         <h3><a href="https://www.amazon.com/dp/B0BQN5WR71">Executive's Cybersecurity Program Handbook</a></h3>
-        <p>How to build and run a complete cybersecurity program.</p>
+        <p>A Comprehensive Guide to Building and Operationalizing a Complete Cybersecurity Program.</p>
       </div>
     </div>
   </section>
+
+  <footer>
+    <p>Speaking, advisory work, or just hello: <a id="mail" href="https://www.linkedin.com/in/jasonbrown17/">message me on LinkedIn</a></p>
+  </footer>
 </div>
+<script>
+  (function () {
+    var a = ['hel', 'lo'].join('') + '@' + ['jasonbrown', 'us'].join('.');
+    var el = document.getElementById('mail');
+    if (el) { el.textContent = a; el.href = 'mailto:' + a; }
+  })();
+</script>
 </body>
 </html>
