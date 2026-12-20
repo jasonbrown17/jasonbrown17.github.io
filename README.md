@@ -6,26 +6,29 @@
 
 I have spent twenty-plus years in cybersecurity, moving between hands-on incident response and the slower work of building programs that last. I like roles with room to build and transform. I write, I speak, and I learn most by taking things apart at home.
 
-```json
-{
-  "name": "jb",
-  "role": "Senior IT Information Security Architect",
-  "employer": "Gentherm",
-  "certs": ["CISSP", "CDPSE"],
-  "background": "RHCE",
-  "degree": "MSc, Information Systems Management",
-  "school": "Ferris State University",
-  "shell": "Ubuntu daily driver, Fedora/RHEL when it matters",
-  "frameworks": ["PCI DSS", "NIST CSF 2.0", "NIST RMF"]
-}
+```python
+# whoami.py
+from dataclasses import dataclass, field
+
+@dataclass
+class Person:
+    name: str = "jb"
+    role: str = "Senior IT Information Security Architect"
+    employer: str = "Gentherm"
+    certs: list[str] = field(default_factory=lambda: ["CISSP", "CDPSE"])
+    background: str = "RHCE"
+    degree: str = "MSc, Information Systems Management"
+    school: str = "Ferris State University"
+    shell: str = "Ubuntu daily driver, Fedora/RHEL when it matters"
+    frameworks: list[str] = field(
+        default_factory=lambda: ["PCI DSS", "NIST CSF 2.0", "NIST RMF"]
+    )
 ```
 
-```console
-$ whoami --json | jq .certs
-[
-  "CISSP",
-  "CDPSE"
-]
+```pycon
+>>> me = Person()
+>>> me.certs
+['CISSP', 'CDPSE']
 ```
 
 ## What I do
@@ -75,11 +78,16 @@ Small tools, mostly Python.
 
 ## Writing
 
-- [Evaluating Continuous Improvement](https://jasonbrown.us/articles/evaluating-continuous-improvement/): showing continual improvement when you're audited against frameworks like the NIST CSF.
 - [The Need For Enterprise Risk Management](https://www.cioapplications.com/leadership-perspective/the-need-for-enterprise-risk-management-nid-11174.html), in CIOApplications: why the new Govern function in NIST CSF 2.0 puts enterprise risk management at center stage.
 - [Protecting Your Secrets](https://www.enterprisesecuritymag.com/leadership-perspective/protecting-your-secrets-nid-3538-cid-111.html), in Enterprise Security Magazine: the credentials and encryption keys that guard sensitive data matter as much as the data itself.
+- [Driving Safety through Secure Infotainment Systems](https://automotive-tech.autotechoutlook.com/cxoinsight/driving-safety-through-secure-infotainment-systems-nwid-1805.html), in Auto Tech Outlook: why infotainment firmware updates need signature checks, and why the private signing key has to be protected, for example in a hardware security module.
 
-More articles, on [writing policies, standards and procedures](https://jasonbrown.us/articles/writing-policies-standards-and-procedures/), [preparing for your next incident](https://jasonbrown.us/articles/preparing-for-your-next-incident/) and [building a successful cybersecurity program](https://jasonbrown.us/articles/building-a-successful-cybersecurity-program/), are on [jasonbrown.us](https://jasonbrown.us/#writing).
+## Blog
+
+- [Evaluating Continuous Improvement](https://jasonbrown.us/articles/evaluating-continuous-improvement/): showing continual improvement when you're audited against frameworks like the NIST CSF.
+- [Building a Successful Cybersecurity Program](https://jasonbrown.us/articles/building-a-successful-cybersecurity-program/): executive buy-in, choosing a framework, auditing, and building a roadmap.
+- [Writing Policies, Standards, and Procedures for Your Next IT Assessment](https://jasonbrown.us/articles/writing-policies-standards-and-procedures/): getting your documentation ready for an assessment.
+- [Preparing for your next incident](https://jasonbrown.us/articles/preparing-for-your-next-incident/): tabletop exercises, live-action scenarios and a silent observer.
 
 ## Talks and media
 

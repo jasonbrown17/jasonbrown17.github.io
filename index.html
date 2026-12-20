@@ -262,24 +262,26 @@
     <a href="https://www.amazon.com/dp/B0BQN5WR71">Book: Cybersecurity Program Handbook</a>
   </nav>
 
-  <pre class="whoami jsonbox" aria-label="Quick facts as JSON"><span class="c">$ whoami --json</span>
-<span class="p">{</span>
-  <span class="k">"name"</span><span class="p">:</span> <span class="s">"jb"</span><span class="p">,</span>
-  <span class="k">"role"</span><span class="p">:</span> <span class="s">"Senior IT Information Security Architect"</span><span class="p">,</span>
-  <span class="k">"employer"</span><span class="p">:</span> <span class="s">"Gentherm"</span><span class="p">,</span>
-  <span class="k">"certs"</span><span class="p">:</span> <span class="p">[</span><span class="s">"CISSP"</span><span class="p">,</span> <span class="s">"CDPSE"</span><span class="p">],</span>
-  <span class="k">"background"</span><span class="p">:</span> <span class="s">"RHCE"</span><span class="p">,</span>
-  <span class="k">"degree"</span><span class="p">:</span> <span class="s">"MSc, Information Systems Management"</span><span class="p">,</span>
-  <span class="k">"school"</span><span class="p">:</span> <span class="s">"Ferris State University"</span><span class="p">,</span>
-  <span class="k">"shell"</span><span class="p">:</span> <span class="s">"Ubuntu daily driver, Fedora/RHEL when it matters"</span><span class="p">,</span>
-  <span class="k">"frameworks"</span><span class="p">:</span> <span class="p">[</span><span class="s">"PCI DSS"</span><span class="p">,</span> <span class="s">"NIST CSF 2.0"</span><span class="p">,</span> <span class="s">"NIST RMF"</span><span class="p">]</span>
-<span class="p">}</span>
+  <pre class="whoami jsonbox" aria-label="Quick facts as Python code"><span class="c"># whoami.py</span>
+<span class="p">from</span> dataclasses <span class="p">import</span> dataclass, field
 
-<span class="c">$ whoami --json | jq .certs</span>
-<span class="p">[</span>
-  <span class="s">"CISSP"</span><span class="p">,</span>
-  <span class="s">"CDPSE"</span>
-<span class="p">]</span></pre>
+<span class="p">@dataclass</span>
+<span class="p">class</span> Person:
+    <span class="k">name</span>: str = <span class="s">"jb"</span>
+    <span class="k">role</span>: str = <span class="s">"Senior IT Information Security Architect"</span>
+    <span class="k">employer</span>: str = <span class="s">"Gentherm"</span>
+    <span class="k">certs</span>: list[str] = field(default_factory=<span class="p">lambda</span>: [<span class="s">"CISSP"</span>, <span class="s">"CDPSE"</span>])
+    <span class="k">background</span>: str = <span class="s">"RHCE"</span>
+    <span class="k">degree</span>: str = <span class="s">"MSc, Information Systems Management"</span>
+    <span class="k">school</span>: str = <span class="s">"Ferris State University"</span>
+    <span class="k">shell</span>: str = <span class="s">"Ubuntu daily driver, Fedora/RHEL when it matters"</span>
+    <span class="k">frameworks</span>: list[str] = field(
+        default_factory=<span class="p">lambda</span>: [<span class="s">"PCI DSS"</span>, <span class="s">"NIST CSF 2.0"</span>, <span class="s">"NIST RMF"</span>]
+    )
+
+<span class="c">&gt;&gt;&gt;</span> me = Person()
+<span class="c">&gt;&gt;&gt;</span> me.certs
+[<span class="s">'CISSP'</span>, <span class="s">'CDPSE'</span>]</pre>
 
   <section>
     <div class="label">What I do</div>
@@ -399,37 +401,49 @@
 
   <section>
     <div class="label" id="writing">In print</div>
-    <h2>Writing</h2>
+    <h2>Magazine articles</h2>
     <div class="grid">
-      <div class="card">
-        <div class="meta">Article · Oct 2026</div>
-        <h3><a href="https://jasonbrown.us/articles/evaluating-continuous-improvement/">Evaluating Continuous Improvement</a></h3>
-        <p>On showing continual improvement when you're audited against frameworks like the NIST Cybersecurity Framework.</p>
-      </div>
       <div class="card">
         <div class="meta">Article · CIOApplications</div>
         <h3><a href="https://www.cioapplications.com/leadership-perspective/the-need-for-enterprise-risk-management-nid-11174.html">The Need For Enterprise Risk Management</a></h3>
         <p>Why the new Govern function in NIST CSF 2.0 puts enterprise risk management at center stage, and why a risk register is only the start.</p>
       </div>
       <div class="card">
-        <div class="meta">Article · Jan 2025</div>
+        <div class="meta">Article · Enterprise Security Magazine</div>
+        <h3><a href="https://www.enterprisesecuritymag.com/leadership-perspective/protecting-your-secrets-nid-3538-cid-111.html">Protecting Your Secrets</a></h3>
+        <p>The credentials and encryption keys that guard sensitive data matter as much as the data itself.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Article · Auto Tech Outlook</div>
+        <h3><a href="https://automotive-tech.autotechoutlook.com/cxoinsight/driving-safety-through-secure-infotainment-systems-nwid-1805.html">Driving Safety through Secure Infotainment Systems</a></h3>
+        <p>Why infotainment firmware updates, over-the-air ones included, need signature checks, and why the private signing key has to be protected, for example in a hardware security module.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label" id="blog">On the blog</div>
+    <h2>Blog posts</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="meta">Blog · Oct 2026</div>
+        <h3><a href="https://jasonbrown.us/articles/evaluating-continuous-improvement/">Evaluating Continuous Improvement</a></h3>
+        <p>On showing continual improvement when you're audited against frameworks like the NIST Cybersecurity Framework.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Blog · Jan 2025</div>
         <h3><a href="https://jasonbrown.us/articles/building-a-successful-cybersecurity-program/">Building a Successful Cybersecurity Program</a></h3>
         <p>What I've learned from developing cybersecurity programs for many organizations.</p>
       </div>
       <div class="card">
-        <div class="meta">Article · Jan 2025</div>
+        <div class="meta">Blog · Jan 2025</div>
         <h3><a href="https://jasonbrown.us/articles/writing-policies-standards-and-procedures/">Writing Policies, Standards, and Procedures for Your Next IT Assessment</a></h3>
         <p>Writing good policies is hard. How to get your policies, standards and procedures ready for an assessment.</p>
       </div>
       <div class="card">
-        <div class="meta">Article · Jan 2025</div>
+        <div class="meta">Blog · Jan 2025</div>
         <h3><a href="https://jasonbrown.us/articles/preparing-for-your-next-incident/">Preparing for your next incident</a></h3>
         <p>Incident response as ransomware attacks rise, and how frameworks like NIST help you prepare.</p>
-      </div>
-      <div class="card">
-        <div class="meta">Article · Enterprise Security Magazine</div>
-        <h3><a href="https://www.enterprisesecuritymag.com/leadership-perspective/protecting-your-secrets-nid-3538-cid-111.html">Protecting Your Secrets</a></h3>
-        <p>The credentials and encryption keys that guard sensitive data matter as much as the data itself.</p>
       </div>
     </div>
   </section>
