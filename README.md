@@ -75,11 +75,11 @@ Small tools, mostly Python.
 
 ## Writing
 
-- [Evaluating Continuous Improvement](https://jasonbrown17.medium.com/evaluating-continuous-improvement-13f233cc1859), on Medium: showing continual improvement when you're audited against frameworks like the NIST CSF.
-- [The Need For Enterprise Risk Management](https://www.cioapplications.com/leadership-perspective/the-need-for-enterprise-risk-management-nid-11174.html), in CIOApplications (also [on Medium](https://jasonbrown17.medium.com/the-need-for-enterprise-risk-management-dc411571f417)): why the new Govern function in NIST CSF 2.0 puts enterprise risk management at center stage.
+- [Evaluating Continuous Improvement](https://jasonbrown.us/articles/evaluating-continuous-improvement/): showing continual improvement when you're audited against frameworks like the NIST CSF.
+- [The Need For Enterprise Risk Management](https://www.cioapplications.com/leadership-perspective/the-need-for-enterprise-risk-management-nid-11174.html), in CIOApplications: why the new Govern function in NIST CSF 2.0 puts enterprise risk management at center stage.
 - [Protecting Your Secrets](https://www.enterprisesecuritymag.com/leadership-perspective/protecting-your-secrets-nid-3538-cid-111.html), in Enterprise Security Magazine: the credentials and encryption keys that guard sensitive data matter as much as the data itself.
 
-More articles, on policies, incident response and building programs, are on [Medium](https://jasonbrown17.medium.com/) and [jasonbrown.us](https://jasonbrown.us).
+More articles, on [writing policies, standards and procedures](https://jasonbrown.us/articles/writing-policies-standards-and-procedures/), [preparing for your next incident](https://jasonbrown.us/articles/preparing-for-your-next-incident/) and [building a successful cybersecurity program](https://jasonbrown.us/articles/building-a-successful-cybersecurity-program/), are on [jasonbrown.us](https://jasonbrown.us/#writing).
 
 ## Talks and media
 
