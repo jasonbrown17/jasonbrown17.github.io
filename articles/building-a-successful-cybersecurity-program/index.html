@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Building a Successful Cybersecurity Program | Jason Brown</title>
+<meta name="description" content="What I&#x27;ve learned from developing cybersecurity programs for many organizations: executive buy-in, choosing a framework, auditing, and building a roadmap.">
+<meta name="author" content="Jason Brown">
+<link rel="canonical" href="https://jasonbrown.us/articles/building-a-successful-cybersecurity-program/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building a Successful Cybersecurity Program">
+<meta property="og:description" content="What I&#x27;ve learned from developing cybersecurity programs for many organizations: executive buy-in, choosing a framework, auditing, and building a roadmap.">
+<meta property="og:url" content="https://jasonbrown.us/articles/building-a-successful-cybersecurity-program/">
+<meta property="og:site_name" content="Jason Brown">
+<meta property="og:image" content="https://jasonbrown.us/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2025-01-19">
+<meta property="article:author" content="https://jasonbrown.us/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building a Successful Cybersecurity Program">
+<meta name="twitter:description" content="What I&#x27;ve learned from developing cybersecurity programs for many organizations: executive buy-in, choosing a framework, auditing, and building a roadmap.">
+<meta name="twitter:image" content="https://jasonbrown.us/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Building a Successful Cybersecurity Program",
+  "description": "What I've learned from developing cybersecurity programs for many organizations: executive buy-in, choosing a framework, auditing, and building a roadmap.",
+  "datePublished": "2025-01-19",
+  "mainEntityOfPage": "https://jasonbrown.us/articles/building-a-successful-cybersecurity-program/",
+  "url": "https://jasonbrown.us/articles/building-a-successful-cybersecurity-program/",
+  "image": "https://jasonbrown.us/og.jpg",
+  "keywords": [
+    "Cybersecurity program",
+    "NIST CSF",
+    "Executive buy-in",
+    "Gap analysis",
+    "Roadmap"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Jason Brown",
+    "url": "https://jasonbrown.us/"
+  }
+}
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one centered column. Greeting block on top, then a soft grid of "chapters" that wrap to one column on phones. */
+  :root {
+    --bg: #e4eaf1;
+    --surface: #f3f6fa;
+    --surface-2: #d3dce8;
+    --fg: #26303f;
+    --muted: #566274;
+    --accent: #d9624a;
+    --accent-soft: #f6d6cc;
+    --teal: #2a7a78;
+    --teal-soft: #cde5e6;
+    --line: #c3cedd;
+    --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a2230;
+      --surface: #232d3d;
+      --surface-2: #2c3849;
+      --fg: #e8edf5;
+      --muted: #a3afc2;
+      --accent: #f08a6f;
+      --accent-soft: #4a3036;
+      --teal: #6fcbc2;
+      --teal-soft: #1f3d42;
+      --line: #364458;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1a2230;
+    --surface: #232d3d;
+    --surface-2: #2c3849;
+    --fg: #e8edf5;
+    --muted: #a3afc2;
+    --accent: #f08a6f;
+    --accent-soft: #4a3036;
+    --teal: #6fcbc2;
+    --teal-soft: #1f3d42;
+    --line: #364458;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    padding-block: 2.5rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.12; }
+  p { margin: 0; max-width: 65ch; }
+
+  /* Greeting */
+  .hello { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center; }
+  .mark {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 2.6rem;
+    border: 3px solid var(--accent);
+  }
+  .hello h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; }
+  .hello h1 span { color: var(--accent); }
+  .tagline { color: var(--muted); margin-top: 0.4rem; }
+  .intro { font-size: 1.15rem; }
+
+  .whoami {
+    font-family: var(--font-mono); font-size: 0.88rem;
+    background: var(--surface-2); border-radius: 14px; padding: 1rem 1.2rem;
+    display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem;
+    overflow-x: auto;
+  }
+  .whoami dt { color: var(--teal); }
+  .whoami dd { margin: 0; min-width: 0; }
+  .whoami .prompt { grid-column: 1 / -1; color: var(--muted); }
+
+  .whoami.jsonbox { display: block; margin: 0; white-space: pre; line-height: 1.65; }
+  .jsonbox .c { color: var(--muted); }
+  .jsonbox .k { color: var(--teal); }
+  .jsonbox .s { color: var(--fg); }
+  .jsonbox .p { color: var(--accent); }
+
+  .findme { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .findme .lbl { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-right: 0.4rem; }
+  .findme a { background: var(--surface); border: 1px solid var(--line); color: var(--fg); border-radius: 99px; padding: 0.35rem 0.95rem; font-size: 0.92rem; text-decoration: none; }
+  .findme a:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Sections */
+  .label {
+    font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem;
+  }
+  section > h2 { font-size: 1.7rem; margin-bottom: 1rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 18px; padding: 1.2rem 1.3rem; min-width: 0;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .card p { color: var(--muted); font-size: 0.97rem; }
+
+  /* Career list */
+  .jobs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .jobs li {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: baseline;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.9rem 1.2rem;
+  }
+  .jobs strong { font-family: var(--font-display); font-size: 1.05rem; }
+  .jobs span { color: var(--muted); font-size: 0.93rem; grid-column: 1; }
+  .jobs .now {
+    grid-column: 2; grid-row: 1; font-family: var(--font-mono); font-size: 0.72rem;
+    background: var(--teal-soft); color: var(--teal); padding: 0.2rem 0.6rem; border-radius: 99px;
+  }
+
+  .jobs .when { grid-column: 2; grid-row: 1; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+  .jobs p { grid-column: 1 / -1; color: var(--muted); font-size: 0.93rem; margin-top: 0.2rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    background: var(--accent-soft); color: var(--fg); border-radius: 99px;
+    padding: 0.3rem 0.85rem; font-size: 0.9rem;
+  }
+  .chip.t { background: var(--teal-soft); }
+
+  .quote { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem 1.6rem; }
+  .quote blockquote { margin: 0; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.4; text-wrap: pretty; max-width: 60ch; }
+  .quote figcaption { margin-top: 0.9rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--teal); }
+
+  .lab { background: var(--surface-2); border-radius: 22px; padding: 1.5rem; display: grid; gap: 1rem; }
+  .lab ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+  .lab li::marker { color: var(--accent); }
+
+  .card .meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--teal); margin-bottom: 0.35rem; }
+  .card h3 a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .card h3 a:hover { color: var(--accent); }
+
+  footer { color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  footer a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  footer a:hover { color: var(--accent); }
+
+  @media (max-width: 520px) {
+    .hello { grid-template-columns: 1fr; }
+    .mark { width: 76px; height: 76px; font-size: 2rem; }
+  }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  body { margin: 0; }
+  .crumb a { font-family: var(--font-mono); font-size: 0.85rem; color: var(--teal); text-decoration: none; }
+  .crumb a:hover { color: var(--accent); }
+  .article h1 { font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -0.02em; }
+  .byline { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.7rem; }
+  .prose { display: flex; flex-direction: column; gap: 1.1rem; }
+  .prose h2 { font-size: 1.4rem; margin-top: 1rem; }
+  .prose p, .prose ul { max-width: 65ch; margin: 0; }
+  .prose ul { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+  .prose li::marker { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap article">
+  <nav class="crumb" aria-label="Back"><a href="/">&larr; Jason Brown</a></nav>
+  <header>
+    <div class="byline">Article &middot; Jan 19, 2025 &middot; 3 min read</div>
+    <h1>Building a Successful Cybersecurity Program</h1>
+  </header>
+  <div class="prose">
+<p>Over the years, I have had the opportunity to develop successful cybersecurity programs for many organizations. When creating a cybersecurity program, an organization must know where it is at and where it wants to go. Though not a requirement, cybersecurity frameworks or standardization documents written by experts in the cybersecurity field help design a program and roadmap. Without this, the cybersecurity program will have no direction and will not achieve the organization's goals.</p>
+<h2>Get Executive Buy-In</h2>
+<p>You were just hired into an organization or promoted to work on their cybersecurity program. Congratulations! Now what? You need to gain executive buy-in for the program. This can be easy or extremely challenging. The organization is taking this seriously if you were hired as their first cybersecurity employee. However, this does not mean it will be smooth sailing. You may need to teach cybersecurity best practices to those in the executive suite. This will ensure that the program is well understood and can be prioritized within the organization.</p>
+<p>In addition to gaining executive buy-in for the program, you must provide reoccurring status updates. This can be in the form of sending out email statements or monthly meetings with executive stakeholders. This is needed to provide updates on where the organization is at with the cybersecurity program. It is also a perfect time to solicit feedback from the leadership team on how they see the program has progressed, any shortcomings, or express any concerns they may have. A continuous feedback loop is needed to ensure that the security program meets the business's objectives.</p>
+<h2>Pick a Cybersecurity Framework</h2>
+<p>There are plenty of cybersecurity frameworks to choose from, but which is right for your organization? First, you must decide whether to aim for a certification for a given framework, such as the ISO 27000 series. If certification is not a top priority, you can choose from other well-known cybersecurity frameworks, such as the <a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework</a> or those developed by the Australian Cyber Security Centre.</p>
+<p>For organizations just starting and looking for a well-rounded framework, I recommend using the NIST Cybersecurity Framework and the Centers for Internet Security Top 20 Security Controls. Why two, you ask? The NIST Cybersecurity Framework is excellent for standardizing the organization's administrative controls. These would be considered your policies, standards, procedures, and guidelines. The Centers for Internet Security Top 20 Security Controls is a framework for your technical controls. These controls aim at configuring servers or networks, having antivirus deployed, or a robust patching cadence. These two frameworks complement each other well and provide the foundation for how you want your security program.</p>
+<h2>Perform An Audit</h2>
+<p>The audit stage is critical as it will determine the outcome of your organization's current and future state of the cybersecurity program. Take plenty of time to review the selected framework, which will guide you through the audit process. Before performing the audit, you must gather as much information as possible about the organization and its IT resources. Gathering documentation, architectural drawings, application flow drawings, policies, standards, and procedures and reviewing previous audits will help you gain insight into the environment.</p>
+<p>Once the documentation collection and reviews are complete, you begin the interview process. The interview process is designed to gain additional insight into the environment not discovered during the document collection phase. When performing the interviews, one must first consider the audience. Are they technical or non-technical? Will they understand what is being asked? Considering that will assist in getting the answers you are looking for.</p>
+<h2>Determine Your Current State</h2>
+<p>When the audit is complete, it is time to perform a Gap analysis. The Gap analysis will help to determine the current state of your cybersecurity and information technology programs. Cybersecurity objectives from the framework that the organization met mean you can close that objective out. Any deficiencies found during the audit will become findings. The contrast between the objectives you meet and those you do not will be the outcome of the Gap analysis. This analysis will be the current state of your program. This state report will be presented to senior management or a steering team committee.</p>
+<h2>Develop A Future State Cybersecurity Roadmap</h2>
+<p>Now that the current state is defined, it's time to determine your cybersecurity program's strategic roadmap or future state. The future state is where you would like to see your cybersecurity program 6 months — 5 years out. The Gap analysis performed when developing the current state will help define this. Objectives that are easy to implement can be implemented relatively quickly. In contrast, ones that take a fair amount of planning and funding to implement will be placed on a strategic roadmap for future implementations.</p>
+</div>
+  <footer>
+    <p>More writing, talks and books at <a href="/#writing">jasonbrown.us</a>.</p>
+  </footer>
+</div>
+</body>
+</html>
