@@ -7,6 +7,7 @@
 <meta name="description" content="On showing continual improvement when you&#x27;re audited against frameworks like the NIST Cybersecurity Framework, using CMMI and the Deming Cycle.">
 <meta name="author" content="Jason Brown">
 <link rel="canonical" href="https://jasonbrown.us/articles/evaluating-continuous-improvement/">
+<link rel="alternate" type="application/rss+xml" title="Jason Brown" href="https://jasonbrown.us/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Evaluating Continuous Improvement">
 <meta property="og:description" content="On showing continual improvement when you&#x27;re audited against frameworks like the NIST Cybersecurity Framework, using CMMI and the Deming Cycle.">
@@ -24,7 +25,7 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "BlogPosting",
   "headline": "Evaluating Continuous Improvement",
   "description": "On showing continual improvement when you're audited against frameworks like the NIST Cybersecurity Framework, using CMMI and the Deming Cycle.",
   "datePublished": "2026-10-28",
@@ -209,20 +210,27 @@
   .byline { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.7rem; }
   .prose { display: flex; flex-direction: column; gap: 1.1rem; }
   .prose h2 { font-size: 1.4rem; margin-top: 1rem; }
-  .prose p, .prose ul { max-width: 65ch; margin: 0; }
-  .prose ul { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+  .prose h3 { font-size: 1.15rem; }
+  .prose p, .prose ul, .prose ol { max-width: 65ch; margin: 0; }
+  .prose ul, .prose ol { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
   .prose li::marker { color: var(--accent); }
+  .prose pre { margin: 0; background: var(--surface-2); border-radius: 14px; padding: 1rem 1.2rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.6; }
+  .prose code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 6px; }
+  .prose pre code { background: none; padding: 0; }
+  .prose blockquote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); max-width: 65ch; }
+  .prose img { max-width: 100%; height: auto; border-radius: 12px; }
+  .prose table { border-collapse: collapse; display: block; overflow-x: auto; }
+  .prose th, .prose td { border: 1px solid var(--line); padding: 0.4rem 0.7rem; text-align: left; }
 </style>
 </head>
 <body>
 <div class="wrap article">
   <nav class="crumb" aria-label="Back"><a href="/">&larr; Jason Brown</a></nav>
   <header>
-    <div class="byline">Article &middot; Oct 28, 2026 &middot; 3 min read</div>
+    <div class="byline">Blog post &middot; Oct 28, 2026 &middot; 3 min read</div>
     <h1>Evaluating Continuous Improvement</h1>
   </header>
-  <div class="prose">
-<p>When being audited against cybersecurity frameworks, like the NIST Cybersecurity Framework, continual improvement is often times a top concern. Questions such as, “How can I reduce shadow IT through policy?” or “How does my incident response plan reduce my MTTD and increase my determination and response times?” can come up during conversation. Auditors want to know what your strategy is moving forward when addressing these and other concerns.</p>
+  <div class="prose"><p>When being audited against cybersecurity frameworks, like the NIST Cybersecurity Framework, continual improvement is often times a top concern. Questions such as, “How can I reduce shadow IT through policy?” or “How does my incident response plan reduce my MTTD and increase my determination and response times?” can come up during conversation. Auditors want to know what your strategy is moving forward when addressing these and other concerns.</p>
 <p>One popular model that is used when evaluating continuous improvement is the CMMI or Capability Maturity Model Integration. A maturity model used by first and third party assessors indicate how an organization ranks on a scale of 1–5 for each category.</p>
 <h2>CMMI Rankings</h2>
 <ul>
@@ -240,10 +248,9 @@
 <p><strong>Do:</strong> This is the implementation phase. This is the phase where the IT and/or security teams engineer the system to meet the specifications laid out during the planning phase.</p>
 <p><strong>Check:</strong> Now that the IT systems have been implemented, it is now time to perform the tests ensuring the security of the systems meet anticipated specifications. We utilize the tests as designed during the Plan phase to determine whether the implemented controls meet or exceed expectations.</p>
 <p><strong>Act:</strong> This is the last phase of the PDCA. When evaluating the implemented security controls of the IT system, remember to ensure that the controls meet expectations of the project. For example, you have a policy which states that your virus definitions will update every 6 hours, however the audit determined after evaluating a sample of systems, this is not the case. This is now your chance to either write this off as an identified risk and accept it, or put a project plan together to resolve the issue.</p>
-<p>Continuous improvement is important when evaluating technology and IT risk. In many ways, without continuous improvement an organization stays stagnant and does not improve. Use the CMMI model to gauge how you are performing in particular categories or controls of your preferred cybersecurity standard. Then utilize PDCA to evaluate the technology and ensure it meets your organization policies. If it does, great, maybe move on to a different technology that does not meet your policies.</p>
-</div>
+<p>Continuous improvement is important when evaluating technology and IT risk. In many ways, without continuous improvement an organization stays stagnant and does not improve. Use the CMMI model to gauge how you are performing in particular categories or controls of your preferred cybersecurity standard. Then utilize PDCA to evaluate the technology and ensure it meets your organization policies. If it does, great, maybe move on to a different technology that does not meet your policies.</p></div>
   <footer>
-    <p>More writing, talks and books at <a href="/#writing">jasonbrown.us</a>.</p>
+    <p>More posts, talks and books at <a href="/#blog">jasonbrown.us</a>.</p>
   </footer>
 </div>
 </body>
