@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jason Brown (jb), security architect in Ypsilanti, Michigan: career history, talks and media, books, and ways to find me.">
+<title>About jb</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one centered column. Greeting block on top, then a soft grid of "chapters" that wrap to one column on phones. */
+  :root {
+    --bg: #e4eaf1;
+    --surface: #f3f6fa;
+    --surface-2: #d3dce8;
+    --fg: #26303f;
+    --muted: #566274;
+    --accent: #d9624a;
+    --accent-soft: #f6d6cc;
+    --teal: #2a7a78;
+    --teal-soft: #cde5e6;
+    --line: #c3cedd;
+    --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a2230;
+      --surface: #232d3d;
+      --surface-2: #2c3849;
+      --fg: #e8edf5;
+      --muted: #a3afc2;
+      --accent: #f08a6f;
+      --accent-soft: #4a3036;
+      --teal: #6fcbc2;
+      --teal-soft: #1f3d42;
+      --line: #364458;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1a2230;
+    --surface: #232d3d;
+    --surface-2: #2c3849;
+    --fg: #e8edf5;
+    --muted: #a3afc2;
+    --accent: #f08a6f;
+    --accent-soft: #4a3036;
+    --teal: #6fcbc2;
+    --teal-soft: #1f3d42;
+    --line: #364458;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    padding-block: 2.5rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 2.5rem; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.12; }
+  p { margin: 0; max-width: 65ch; }
+
+  /* Greeting */
+  .hello { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center; }
+  .mark {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 2.6rem;
+    border: 3px solid var(--accent);
+  }
+  .hello h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; }
+  .hello h1 span { color: var(--accent); }
+  .tagline { color: var(--muted); margin-top: 0.4rem; }
+  .intro { font-size: 1.15rem; }
+
+  .whoami {
+    font-family: var(--font-mono); font-size: 0.88rem;
+    background: var(--surface-2); border-radius: 14px; padding: 1rem 1.2rem;
+    display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem;
+    overflow-x: auto;
+  }
+  .whoami dt { color: var(--teal); }
+  .whoami dd { margin: 0; min-width: 0; }
+  .whoami .prompt { grid-column: 1 / -1; color: var(--muted); }
+
+  .whoami.jsonbox { display: block; margin: 0; white-space: pre; line-height: 1.65; }
+  .jsonbox .c { color: var(--muted); }
+  .jsonbox .k { color: var(--teal); }
+  .jsonbox .s { color: var(--fg); }
+  .jsonbox .p { color: var(--accent); }
+
+  .findme { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .findme .lbl { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-right: 0.4rem; }
+  .findme a { background: var(--surface); border: 1px solid var(--line); color: var(--fg); border-radius: 99px; padding: 0.35rem 0.95rem; font-size: 0.92rem; text-decoration: none; }
+  .findme a:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Sections */
+  .label {
+    font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 0.5rem;
+  }
+  section > h2 { font-size: 1.7rem; margin-bottom: 1rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 18px; padding: 1.2rem 1.3rem; min-width: 0;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .card p { color: var(--muted); font-size: 0.97rem; }
+
+  /* Career list */
+  .jobs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .jobs li {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: baseline;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.9rem 1.2rem;
+  }
+  .jobs strong { font-family: var(--font-display); font-size: 1.05rem; }
+  .jobs span { color: var(--muted); font-size: 0.93rem; grid-column: 1; }
+  .jobs .now {
+    grid-column: 2; grid-row: 1; font-family: var(--font-mono); font-size: 0.72rem;
+    background: var(--teal-soft); color: var(--teal); padding: 0.2rem 0.6rem; border-radius: 99px;
+  }
+
+  .jobs .when { grid-column: 2; grid-row: 1; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+  .jobs p { grid-column: 1 / -1; color: var(--muted); font-size: 0.93rem; margin-top: 0.2rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    background: var(--accent-soft); color: var(--fg); border-radius: 99px;
+    padding: 0.3rem 0.85rem; font-size: 0.9rem;
+  }
+  .chip.t { background: var(--teal-soft); }
+
+  .lab { background: var(--surface-2); border-radius: 22px; padding: 1.5rem; display: grid; gap: 1rem; }
+  .lab ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+  .lab li::marker { color: var(--accent); }
+
+  .card .meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--teal); margin-bottom: 0.35rem; }
+  .card h3 a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .card h3 a:hover { color: var(--accent); }
+
+  footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+
+  @media (max-width: 520px) {
+    .hello { grid-template-columns: 1fr; }
+    .mark { width: 76px; height: 76px; font-size: 2rem; }
+  }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  body { margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hello">
+    <div class="mark" aria-hidden="true">jb</div>
+    <div>
+      <h1>Hi, I'm <span>jb</span>.</h1>
+      <p class="tagline">Security architect. Builder of programs, breaker of lab servers. Ypsilanti, Michigan.</p>
+    </div>
+  </header>
+
+  <p class="intro">I have spent twenty-plus years in cybersecurity, moving between hands-on incident response and the slower work of building programs that last. I like roles with room to build and transform. I write, I speak, and I learn most by taking things apart at home.</p>
+
+  <nav class="findme" aria-label="Find me">
+    <span class="lbl">Find me</span>
+    <a href="https://www.linkedin.com/in/jasonbrown17/">LinkedIn</a>
+    <a href="https://github.com/jasonbrown17">GitHub</a>
+    <a href="https://www.amazon.com/dp/183546307X">Book: NIST CSF 2.0</a>
+    <a href="https://www.amazon.com/dp/B0BQN5WR71">Book: Cybersecurity Program Handbook</a>
+  </nav>
+
+  <pre class="whoami jsonbox" aria-label="Quick facts as JSON"><span class="c">$ whoami --json</span>
+<span class="p">{</span>
+  <span class="k">"name"</span><span class="p">:</span> <span class="s">"jb"</span><span class="p">,</span>
+  <span class="k">"role"</span><span class="p">:</span> <span class="s">"Senior IT Information Security Architect"</span><span class="p">,</span>
+  <span class="k">"employer"</span><span class="p">:</span> <span class="s">"Gentherm"</span><span class="p">,</span>
+  <span class="k">"certs"</span><span class="p">:</span> <span class="p">[</span><span class="s">"CISSP"</span><span class="p">,</span> <span class="s">"CDPSE"</span><span class="p">],</span>
+  <span class="k">"background"</span><span class="p">:</span> <span class="s">"RHCE"</span><span class="p">,</span>
+  <span class="k">"degree"</span><span class="p">:</span> <span class="s">"MSc, Information Systems Management"</span><span class="p">,</span>
+  <span class="k">"school"</span><span class="p">:</span> <span class="s">"Ferris State University"</span><span class="p">,</span>
+  <span class="k">"shell"</span><span class="p">:</span> <span class="s">"Ubuntu daily driver, Fedora/RHEL when it matters"</span><span class="p">,</span>
+  <span class="k">"frameworks"</span><span class="p">:</span> <span class="p">[</span><span class="s">"PCI DSS"</span><span class="p">,</span> <span class="s">"NIST CSF 2.0"</span><span class="p">,</span> <span class="s">"NIST RMF"</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="c">$ whoami --json | jq .certs</span>
+<span class="p">[</span>
+  <span class="s">"CISSP"</span><span class="p">,</span>
+  <span class="s">"CDPSE"</span>
+<span class="p">]</span></pre>
+
+  <section>
+    <div class="label">What I do</div>
+    <h2>The work I enjoy most</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Architecture</h3>
+        <p>Microsoft 365, Entra and hybrid AD, plus PKI and hardware-backed keys. Designs I can test in my own lab before I recommend them.</p>
+      </div>
+      <div class="card">
+        <h3>Incident response</h3>
+        <p>Especially AiTM and business email compromise. Calm, methodical, and good at explaining what happened afterward.</p>
+      </div>
+      <div class="card">
+        <h3>Programs and governance</h3>
+        <p>Policy, risk assessments, board presentations, and the program work that turns a plan into something people follow.</p>
+      </div>
+      <div class="card">
+        <h3>OT and ICS</h3>
+        <p>Segmentation and visibility for manufacturing environments, where uptime matters as much as security.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Where I've worked</div>
+    <h2>The full run, newest first</h2>
+    <ul class="jobs">
+      <li><strong>Gentherm</strong><span>Senior IT Information Security Architect</span><em class="now">now</em></li>
+      <li><strong>Aebi Schmidt Group</strong><span>Head of IT Security, North America (formerly The Shyft Group)</span><em class="when">2021 to 2026</em><p>Took cybersecurity maturity from 0.49 to 2.49 on a 5.0 scale in three years, launched about 30 security services, and presented to the board's Audit Committee every year.</p></li>
+      <li><strong>Aptiv</strong><span>Risk and Compliance Manager</span><em class="when">2018 to 2021</em><p>Built the GRC program for Aptiv Connected Services, served as Data Privacy Officer for GDPR and CCPA, and set up AWS CloudHSM for connected-vehicle PKI.</p></li>
+      <li><strong>Merit Network</strong><span>Chief Information Security Officer</span><em class="when">2015 to 2018</em><p>Founded the Merit Community CISO program, a CISO-as-a-Service offering that grew from one pilot to 15 clients, and led a five-person team on a $1.5M budget.</p></li>
+      <li><strong>State of Michigan</strong><span>Enterprise Security Architect, earlier Network Security Specialist</span><em class="when">2012 to 2015</em><p>Lead architect for the State's PCI DSS Level 1 merchant program, and author of about 30 enterprise security policies.</p></li>
+      <li><strong>Lansing Community College</strong><span>Adjunct Faculty</span><em class="when">2012 to 2013</em><p>Taught an introductory Linux/UNIX course: file systems, command-line tools, and configuring system services.</p></li>
+      <li><strong>Millbrook Printing Company</strong><span>Senior Systems Engineer</span><em class="when">2010 to 2012</em><p>Redesigned the data center for high availability and ran managed web, email and database hosting for customers.</p></li>
+      <li><strong>Ferris State University</strong><span>Systems Administrator, earlier Network Technician</span><em class="when">2007 to 2010</em><p>Migrated the university's LDAP servers with multimaster replication, rolled out drive encryption, and ran firewalls, IDS/IPS and 120+ switches.</p></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="label">Tools I reach for</div>
+    <h2>Stack and fluency</h2>
+    <div class="chips">
+      <span class="chip">Microsoft 365</span><span class="chip">Entra ID</span><span class="chip">CrowdStrike</span>
+      <span class="chip">Rapid7</span><span class="chip">Armis</span><span class="chip">YubiKey / FIDO2</span>
+      <span class="chip t">Python</span><span class="chip t">GitHub CI</span><span class="chip t">Linux</span>
+      <span class="chip t">SELinux</span><span class="chip t">Open source everything</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Compliance range</div>
+    <h2>Regulated worlds I've worked in</h2>
+    <div class="chips">
+      <span class="chip">NIST CSF 2.0</span><span class="chip">NIST RMF</span><span class="chip">NIST 800-53</span>
+      <span class="chip">PCI DSS</span><span class="chip">FISMA</span><span class="chip">FedRAMP</span>
+      <span class="chip">CJIS</span><span class="chip">IRS Pub 1075</span><span class="chip">CMMC / ITAR</span>
+      <span class="chip">SOX</span><span class="chip">GDPR</span><span class="chip">CCPA</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Things I've built</div>
+    <h2>Small tools, mostly Python</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="meta">Python · 2020</div>
+        <h3><a href="https://github.com/jasonbrown17/pymydb">pymydb</a></h3>
+        <p>Simplifies MySQL backups. I wrote it up on my blog too.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Python · 2020</div>
+        <h3><a href="https://github.com/jasonbrown17/ssh-key-generation">ssh-key-generation</a></h3>
+        <p>Scripted SSH key creation, so keys come out the same way every time.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Python · 2019</div>
+        <h3><a href="https://github.com/jasonbrown17/py-backup">py-backup</a></h3>
+        <p>A backup script, and part of a long run of backup tooling that started with MySQL-Backups in 2011.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Python · 2025</div>
+        <h3><a href="https://github.com/jasonbrown17/dns">dns</a></h3>
+        <p>DNS tooling, with changes as recent as November 2026.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Python · Dec 2026</div>
+        <h3><a href="https://github.com/jasonbrown17/cryptoprices">cryptoprices</a></h3>
+        <p>My newest repo: crypto prices pulled by script. MIT licensed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Outside work</div>
+    <h2>The rest of me</h2>
+    <div class="grid">
+      <div class="card"><h3>Family</h3><p>Married, with a 9-year-old who keeps me honest.</p></div>
+      <div class="card"><h3>Travel</h3><p>Always planning the next trip.</p></div>
+      <div class="card"><h3>Writing and speaking</h3><p>Two published cybersecurity books and a stage habit I never grew out of. Featured in Crain's Detroit Business and MiBiz.</p></div>
+      <div class="card"><h3>Markets</h3><p>Stocks, Bitcoin, and a curiosity about DeFi.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">On the record</div>
+    <h2>Talks and media</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="meta">Podcast · Blue Dragon, 2025</div>
+        <h3><a href="https://www.youtube.com/watch?v=v_zGWhgo59E">From Firefighting to Strategy</a></h3>
+        <p>Cyber Governance Europe's Blue Dragon podcast. I talk about my NIST CSF 2.0 book, the new Govern function, and moving security from an IT problem to a business strategy.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Video interview · Cyber Material</div>
+        <h3><a href="https://www.youtube.com/watch?v=mxaP9hKJkHc">Cyber Review: Executive's Cybersecurity Program Handbook</a></h3>
+        <p>A short interview about my book on building and operationalizing a complete cybersecurity program.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Video interview · IGI Cybersecurity</div>
+        <h3><a href="https://www.youtube.com/watch?v=azigh0Hq-_E">Cybersecurity Hot Seat: Career Path, Part 1</a></h3>
+        <p>A conversation about my path in cybersecurity, the challenges along the way, and the soft skills the field needs. There's also a <a href="https://www.youtube.com/watch?v=6Otyh2741hw">one-minute clip</a>.</p>
+      </div>
+      <div class="card">
+        <div class="meta">TV interview · WXYZ Channel 7 Detroit</div>
+        <h3><a href="https://www.youtube.com/watch?v=21ld4WwwY3A">Experts say anyone can be watching, here's how to protect your home security systems</a></h3>
+        <p>My interview on Channel 7 about the risks of putting security cameras straight onto the internet, and how to protect them.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Conference session · CHECKconf</div>
+        <h3><a href="https://www.youtube.com/watch?v=Tgvd0dgEbxc">CyberSecurity Education and Certification Opportunities</a></h3>
+        <p>With Melinda Stanley of KanREN and Jameka Williams of Merit's CyberRange, from my time at Merit Network.</p>
+      </div>
+      <div class="card">
+        <div class="meta">Video · April 2014</div>
+        <h3><a href="https://www.youtube.com/watch?v=ecr02wHga1w">NSTIC Pilot: Michigan Department of Human Services</a></h3>
+        <p>Presented at the Identity Ecosystem Steering Group's 8th Plenary. I appear in this session.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">On the shelf</div>
+    <h2>Books</h2>
+    <div class="grid">
+      <div class="card">
+        <h3><a href="https://www.amazon.com/dp/183546307X">Unveiling the NIST Cybersecurity Framework 2.0</a></h3>
+        <p>A practical guide to the framework I build programs around.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://www.amazon.com/dp/B0BQN5WR71">Executive's Cybersecurity Program Handbook</a></h3>
+        <p>How to build and run a complete cybersecurity program.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
