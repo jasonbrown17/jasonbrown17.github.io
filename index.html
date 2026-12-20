@@ -270,18 +270,22 @@
     <span class="k">name</span>: str = <span class="s">"jb"</span>
     <span class="k">role</span>: str = <span class="s">"Senior IT Information Security Architect"</span>
     <span class="k">employer</span>: str = <span class="s">"Gentherm"</span>
-    <span class="k">certs</span>: list[str] = field(default_factory=<span class="p">lambda</span>: [<span class="s">"CISSP"</span>, <span class="s">"CDPSE"</span>])
-    <span class="k">background</span>: str = <span class="s">"RHCE"</span>
+    <span class="k">background</span>: list[str] = field(default_factory=<span class="p">lambda</span>: [
+        <span class="s">"Linux and Red Hat (former RHCE)"</span>,
+        <span class="s">"Network and systems engineering"</span>,
+        <span class="s">"GRC and program building"</span>,
+        <span class="s">"Incident response"</span>,
+        <span class="s">"Red team and blue team"</span>,
+        <span class="s">"OT/ICS security"</span>,
+        <span class="s">"Consulting, from SMB to $3B+ enterprise"</span>,
+        <span class="s">"Teaching and writing"</span>,
+    ])
     <span class="k">degree</span>: str = <span class="s">"MSc, Information Systems Management"</span>
     <span class="k">school</span>: str = <span class="s">"Ferris State University"</span>
     <span class="k">shell</span>: str = <span class="s">"Ubuntu daily driver, Fedora/RHEL when it matters"</span>
     <span class="k">frameworks</span>: list[str] = field(
         default_factory=<span class="p">lambda</span>: [<span class="s">"PCI DSS"</span>, <span class="s">"NIST CSF 2.0"</span>, <span class="s">"NIST RMF"</span>]
-    )
-
-<span class="c">&gt;&gt;&gt;</span> me = Person()
-<span class="c">&gt;&gt;&gt;</span> me.certs
-[<span class="s">'CISSP'</span>, <span class="s">'CDPSE'</span>]</pre>
+    )</pre>
 
   <section>
     <div class="label">What I do</div>

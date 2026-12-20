@@ -15,20 +15,22 @@ class Person:
     name: str = "jb"
     role: str = "Senior IT Information Security Architect"
     employer: str = "Gentherm"
-    certs: list[str] = field(default_factory=lambda: ["CISSP", "CDPSE"])
-    background: str = "RHCE"
+    background: list[str] = field(default_factory=lambda: [
+        "Linux and Red Hat (former RHCE)",
+        "Network and systems engineering",
+        "GRC and program building",
+        "Incident response",
+        "Red team and blue team",
+        "OT/ICS security",
+        "Consulting, from SMB to $3B+ enterprise",
+        "Teaching and writing",
+    ])
     degree: str = "MSc, Information Systems Management"
     school: str = "Ferris State University"
     shell: str = "Ubuntu daily driver, Fedora/RHEL when it matters"
     frameworks: list[str] = field(
         default_factory=lambda: ["PCI DSS", "NIST CSF 2.0", "NIST RMF"]
     )
-```
-
-```pycon
->>> me = Person()
->>> me.certs
-['CISSP', 'CDPSE']
 ```
 
 ## What I do
